@@ -7,6 +7,7 @@ mod execute;
 mod prepare;
 mod service;
 mod side_effect_dispatch;
+mod test_support;
 
 pub mod dag;
 
@@ -25,3 +26,5 @@ pub use service::DeletionService;
 pub use side_effect_dispatch::{
     dispatch_queued_delete_side_effects, DeleteSideEffectDescriptor, DeleteSideEffectDispatchFn,
 };
+#[doc(hidden)]
+pub use test_support::register_deletion_run_schema_for_tests;

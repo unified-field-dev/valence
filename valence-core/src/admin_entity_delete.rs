@@ -40,7 +40,8 @@ pub async fn queue_delete_entity_returning_run_id(
             require_deletion_dispatcher()?;
             OwnershipService::mark_pending_deletion(table, &bare_id, v).await?;
 
-            let actor_json = serde_json::to_value(v.actor()).unwrap_or(serde_json::Value::Null);
+            let actor_json = serde_json::to_value(v.actor())
+                .map_err(|e| crate::error::Error::Internal(format!("actor to JSON: {e}")))?;
             let run_id =
                 DeletionService::create_run(table, &bare_id, actor_json.clone(), v).await?;
             #[cfg(feature = "instrumentation")]
